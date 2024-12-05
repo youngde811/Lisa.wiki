@@ -45,9 +45,13 @@ The Lisa project is driven by a number of important goals:
 
 Version 3.2 is the latest official release. The major addition after version 3.1 is support for Certainty Factors (CF), as described by Peter Norvig<sup>[2](#PAIP)</sup>. There's also a simplified install facility based on ASDF, and some major performance improvements.
 
-The first production release for Lisa 2.0, a major rewrite of the system, was available as of 9 December, 2002. The Rete algorithm was re-implemented from scratch; new conditional elements were added; contexts were introduced; and a production rule debugger made available. There were also other features not listed here.
+Lisa should be considered stable and production quality. It is known to have been used in at least one commercial system, as well as numerous university and corporate research projects.
 
-Lisa had its first production release (Version 1.0) on 31 August, 2001 and is considered "stable" software; it should now be possible to develop reasonably sophisticated knowledge bases for "real systems". Lisa has successfully run adaptations of the "monkey and bananas" (MAB) planning problem on all four target Lisp platforms, and full reasoning capabilities are available for CLOS objects in a multi-threaded environment. Release 1.1 offers support for dynamic rule definition, the ability to create new rules from existing rules at runtime; version 1.2 includes a new query facility that allows interactive and programmatic retrieval of CLOS instances from a knowledge base. For the most current information on the project, including mailing lists, latest news and available downloads, see the [official project page](http://sourceforge.net/projects/lisa). If you prefer, you may contact the project staff directly (see Project People).
+## Authors ##
+
+[David E. Young](mailto://streetrod750@protonmail.com)
+
+## Footnotes ##
 
 <a name="ReteCreds">1</a>: "Rete: A Fast Algorithm for the Many Pattern/Many Object Pattern Match Problem" Charles L. Forgy, Artificial Intelligence 19(1982), 17-37.
 

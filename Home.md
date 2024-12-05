@@ -47,6 +47,10 @@ Version 3.2 is the latest official release. The major addition after version 3.1
 
 Lisa should be considered stable and production quality. It is known to have been used in at least one commercial system, as well as numerous university and corporate research projects.
 
+## Documentation ##
+
+Full documentation exists; it will be added to this Wiki as soon as possible.
+
 ## Authors ##
 
 [David E. Young](mailto://streetrod750@protonmail.com)

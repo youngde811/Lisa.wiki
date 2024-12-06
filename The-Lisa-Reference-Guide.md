@@ -4,7 +4,7 @@ This guide describes in detail the programming interface to Lisa. It is *not* a 
 
 ## The Programming Language ##
 
-This section describes the publicly-available operators in the LISA language, separated into various categories:
+This section describes the publicly-available operators in the Lisa language, separated into various categories:
 
 - _Fact-related operators_: Language elements dealing with facts.
 - _Rule-related operators_: Language elements dealing with rules.
@@ -319,6 +319,22 @@ Note carefully that while the rules in a knowledge base may be partitioned, ther
 ## Conflict Resolution ##
 
 Conflict Resolution (CR) is the mechanism Lisa employs to determine the order in which multiple activations will fire. Currently, Lisa offers two built-in strategies; _breadth-first_ and _depth-first_. It is possible to implement new CR algorithms by creating a class derived from LISA:STRATEGY and implementing a few generic functions; instances of this new strategy can then be given to MAKE-INFERENCE-ENGINE.
+
+`(add-activation strategy activation)`
+
+_Generic Function_: Makes a new activation eligible for firing.
+
+`(find-activation strategy rule token)`
+
+_Generic Function_: Locates an activation associated with _rule_ and _token_.
+
+`(next-activation strategy)`
+
+_Generic Function_: Returns the next eligible activation.
+
+`(list-activations strategy)`
+
+_Generic Function_: Returns a list of eligible activations.
 
 ## The Lisa Debugger ##
 

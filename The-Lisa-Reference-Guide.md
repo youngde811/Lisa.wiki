@@ -125,56 +125,46 @@ Note that negated patterns are not allowed to have pattern bindings.
 
 will succeed if the AND form returns non-nil; i.e. the functions HIGH-P and INTACT-P both return non-nil values.
 
-- _OR pattern_: The OR conditional element collects any number of patterns into a logical group, and matches if any of the patterns inside the OR match. If more than one of the sub-patterns matches, the OR group matches more than once. Lisa implements a rule containing an OR CE as a collection of related rules, with each rule representing exactly one branch. For example, given the following DEFRULE form:
+- _Logical pattern_: The _logical_ conditional element implements Lisa's notion of truth maintenance. Patterns appearing within a LOGICAL form in a rule are conditionally bound to facts asserted from that rule's RHS. If, during inferencing, one or more logical facts are retracted (or asserted in the case of negated patterns), all facts bound to those logical facts are retracted. Here's an example:
 
 ```
-(defrule frodo () 
-    (frodo) 
-    (or (bilbo) 
-         (gandalf)) 
-    (samwise)
-=>)
-```
-
-Lisa will generate two rules into the Rete network, a primary rule and a single sub-rule:
-
-`frodo: (frodo), (bilbo), (samwise)`
-`frodo~1: (frodo), (gandalf), (samwise)`
-
-Notice that Lisa separates the example DEFRULE into the primary rule _frodo_, and a single sub-rule, _frodo~1_. Lisa maintains the relationship between a primary rule and its sub-rules; if a primary rule is removed, every related sub-rule is also eliminated.
-
-logical pattern
-The logical conditional element implements LISA's notion of truth maintenance. Patterns appearing within a LOGICAL form in a rule are conditionally bound to facts asserted from that rule's RHS. If during inferencing one or more logical facts are retracted (or asserted in the case of negated patterns), all facts bound to those logical facts are retracted. Here's an example:
-
 (defrule frodo ()
-    (logical 
-      (bilbo) 
-      (not (gandalf)))
-              (frodo)
+  (logical 
+    (bilbo) 
+    (not (gandalf)))
+  (frodo)
 =>
-(assert (pippin)))
-When rule FRODO fires, it asserts a PIPPIN fact that is dependent on the existence of BILBO and the absence of GANDALF. If either BILBO is retracted or GANDALF asserted, PIPPIN will be removed as a consequence.
+  (assert (pippin)))
+```
+
+When rule _frodo_ fires, it asserts a _pippin_ fact that is dependent on the existence of _bilbo_ and the absence of _gandalf_. If either _bilbo_ is retracted or _gandalf_ asserted, _pippin_ will be removed as a consequence.
 
 A LOGICAL conditional element must be the first pattern in a rule. Multiple LOGICAL forms within the same rule are allowed, but they must be contiguous.
 
-NB: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to any operation affecting working memory. LISA's behavior is undefined otherwise.
+*NB*: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to any operation affecting working memory. Lisa's behavior is undefined otherwise.
 
-exists pattern
-The EXISTS conditional element performs an existential test on a pattern. The pattern will match exactly once, even if there are many facts that might satisfy it. For example, this rule:
+- _Exists pattern_: The EXISTS conditional element performs an existential test on a pattern. The pattern will match exactly once, even if there are many facts that might satisfy it. For example, this rule:
 
+```
 (defrule frodo ()
-    (exists (frodo (has-ring t)))
-    =>)
+  (exists (frodo (has-ring t)))
+  =>
+)
+```
 
-will activate just once if there is at least one FRODO fact whose HAS-RING slot has the value T.
+will activate just once if there is at least one _frodo_ fact whose _has-ring_ slot has the value T.
 
-The initial fact
-If a rule provides no conditional elements, then it is said to match the initial-fact, which is asserted as the result of a call to reset. Thus, the following rule will always activate after each reset:
+*The initial fact*
 
+If a rule provides no conditional elements, then it is said to match the _initial-fact_, which is asserted as the result of a call to reset. Thus, the following rule will always activate after each reset:
+
+```
 (defrule always-fires ()
-   =>
-   (format t "always-fires fired!~%"))
-CLOS instances
+  =>
+  (format t "always-fires fired!~%"))
+```
+*CLOS Instances*
+
 Every fact asserted into working memory is backed by a corresponding CLOS instance. In the case of DEFTEMPLATEs, LISA creates an internal class mirroring the template; user-defined class instances are simply bound to a fact during assertions. Instances associated with facts are accessible on rule LHSs via the :OBJECT special slot:
 
 (tank (name ?name) (:object  ?tank-object))

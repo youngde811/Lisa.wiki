@@ -26,3 +26,31 @@ Macro. A convenience macro that imports the symbols associated with a class into
 `(deffacts deffact-name (key*) fact-list*)`
 
 Macro. Registers a list of facts that will be automatically inserted into the knowledge base upon each RESET. The _deffact-name_ is the symbolic name that will be attached to this group of facts; _fact-list_ is a list of fact specifiers. The format of each fact specifier is identical to that found in an ASSERT form, minus the assert keyword. There are currently no supported keywords for this macro.
+
+`(assert (fact-specifier))`
+
+Macro. Inserts a fact identified by _fact-specifier_ into the knowledge base. There are two forms of ASSERT: the first operates on template-based facts, the other on CLOS instances. For templates, ASSERT takes a symbol representing the name of the template, followed by a list of _(slot-name value)_ pairs:
+
+`(assert (frodo (name frodo) (age 100))`
+
+If the template associated with a fact has not been declared prior to its assertion, Lisa will signal a continuable error.
+
+For instances of user-defined classes, ASSERT takes a form that must evaluate to a CLOS instance:
+
+`(assert ((make-instance 'frodo :name 'frodo :age 100)))`
+
+or:
+
+```
+(let ((?instance (make-instance 'frodo :name 'frodo)))
+  (assert (?instance)))
+```
+
+or:
+
+```
+(defun add-my-instance (frodo-object)
+  (assert (#?frodo-object)))
+```
+
+This last example makes use of the #? reader macro, which Lisa offers as a user-customizable feature. It's simply a short-hand notation for `(identity frodo-object)`.

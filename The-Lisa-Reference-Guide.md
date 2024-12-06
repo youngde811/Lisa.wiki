@@ -141,7 +141,7 @@ When rule _frodo_ fires, it asserts a _pippin_ fact that is dependent on the exi
 
 A LOGICAL conditional element must be the first pattern in a rule. Multiple LOGICAL forms within the same rule are allowed, but they must be contiguous.
 
-*NB*: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to any operation affecting working memory. Lisa's behavior is undefined otherwise.
+**NB**: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to any operation affecting working memory. Lisa's behavior is undefined otherwise.
 
 - _Exists pattern_: The EXISTS conditional element performs an existential test on a pattern. The pattern will match exactly once, even if there are many facts that might satisfy it. For example, this rule:
 
@@ -154,7 +154,7 @@ A LOGICAL conditional element must be the first pattern in a rule. Multiple LOGI
 
 will activate just once if there is at least one _frodo_ fact whose _has-ring_ slot has the value T.
 
-*The initial fact*
+**The Initial Fact**
 
 If a rule provides no conditional elements, then it is said to match the _initial-fact_, which is asserted as the result of a call to reset. Thus, the following rule will always activate after each reset:
 
@@ -163,27 +163,29 @@ If a rule provides no conditional elements, then it is said to match the _initia
   =>
   (format t "always-fires fired!~%"))
 ```
-*CLOS Instances*
+**CLOS Instances**
 
-Every fact asserted into working memory is backed by a corresponding CLOS instance. In the case of DEFTEMPLATEs, LISA creates an internal class mirroring the template; user-defined class instances are simply bound to a fact during assertions. Instances associated with facts are accessible on rule LHSs via the :OBJECT special slot:
+Every fact asserted into working memory is backed by a corresponding CLOS instance. In the case of DEFTEMPLATEs, Lisa creates an internal class mirroring the template; user-defined class instances are simply bound to a fact during assertions. Instances associated with facts are accessible on rule LHSs via the :OBJECT special slot:
 
-(tank (name ?name) (:object  ?tank-object))
+`(tank (name ?name) (:object ?tank-object))`
+
 Once bound, method and function calls can be made on this object from the rule's LHS and RHS.
 
-When reasoning over CLOS objects, LISA is capable of considering an instance's object hierarchy during pattern matching. In other words, it is possible to write rules that apply to many facts that share a common ancestry. The following code fragment provides an example:
+When reasoning over CLOS objects, Lisa is capable of considering an instance's object hierarchy during pattern matching. In other words, it is possible to write rules that apply to many facts that share a common ancestry. The following code fragment provides an example:
  
-
+```
 (defclass fundamental () ())
 (defclass rocky (fundamental) ())
 (defclass boris (fundamental) ())
  
- 
 (defrule cleanup (:salience -100)
-    (?fact (fundamental))
-     =>
-    (retract ?fact))
+  (?fact (fundamental))
+  =>
+  (retract ?fact))
+```
  
-The rule cleanup will fire for every instance of rocky and boris in the knowledge base, retracting each in turn. Note that taxonomic reasoning is disabled by default. To use the feature, evaluate (setf (lisa:consider-taxonomy) t).
+The rule _cleanup_ will fire for every instance of _rocky_ and _boris_ in the knowledge base, retracting each in turn. Note that taxonomic reasoning is disabled by default. To use the feature, evaluate `(setf (lisa:consider-taxonomy) t)`.
 
-Actions
-Following any conditional elements are the rule's actions, if any. Collectively known as the Right Hand Side (RHS), actions consist of arbitrary Lisp forms. All variables declared on the LHS are available, along with the special operator engine, which evaluates to the rule's inference engine object. Currently, each rule's RHS is given to the Lisp compiler during rule compilation, and executes within a special lexical environment established by LISA for each firing.
+**Actions**
+
+Following the conditional elements are the rule's actions, if any. Collectively known as the Right Hand Side (RHS), actions consist of arbitrary Lisp forms. All variables declared on the LHS are available, along with the special operator _engine_, which evaluates to the rule's inference engine object. Currently, each rule's RHS is given to the Lisp compiler during rule compilation, and executes within a special lexical environment established by Lisa for each firing.

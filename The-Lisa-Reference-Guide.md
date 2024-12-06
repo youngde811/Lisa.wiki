@@ -17,19 +17,19 @@ This section describes the publicly-available operators in the LISA language, se
 
 `(deftemplate name () (slot-name*))`
 
-Macro. Creates an internal Lisa class identified by _name_ that can be instantiated as a fact within the knowledge base. The _slot-names_ are analogous to class slots, but without any of the keyword arguments. Templates are a convenient way of specifying concepts that don't need the full support of CLOS, but frankly they're really only in place to ease the transition from CLIPS and related systems.
+_Macro_. Creates an internal Lisa class identified by _name_ that can be instantiated as a fact within the knowledge base. The _slot-names_ are analogous to class slots, but without any of the keyword arguments. Templates are a convenient way of specifying concepts that don't need the full support of CLOS, but frankly they're really only in place to ease the transition from CLIPS and related systems.
 
 `(defimport class-name)`
 
-Macro. A convenience macro that imports the symbols associated with a class into whatever Lisa-related package the developer wishes. The symbols imported reflect the name of the class and all of its immediate slots. If taxonomic reasoning is enabled, then the class's ancestors are imported as well.
+_Macro_. A convenience macro that imports the symbols associated with a class into whatever Lisa-related package the developer wishes. The symbols imported reflect the name of the class and all of its immediate slots. If taxonomic reasoning is enabled, then the class's ancestors are imported as well.
 
 `(deffacts deffact-name (key*) fact-list*)`
 
-Macro. Registers a list of facts that will be automatically inserted into the knowledge base upon each RESET. The _deffact-name_ is the symbolic name that will be attached to this group of facts; _fact-list_ is a list of fact specifiers. The format of each fact specifier is identical to that found in an ASSERT form, minus the assert keyword. There are currently no supported keywords for this macro.
+_Macro_. Registers a list of facts that will be automatically inserted into the knowledge base upon each RESET. The _deffact-name_ is the symbolic name that will be attached to this group of facts; _fact-list_ is a list of fact specifiers. The format of each fact specifier is identical to that found in an ASSERT form, minus the assert keyword. There are currently no supported keywords for this macro.
 
 `(assert (fact-specifier))`
 
-Macro. Inserts a fact identified by _fact-specifier_ into the knowledge base. There are two forms of ASSERT: the first operates on template-based facts, the other on CLOS instances. For templates, ASSERT takes a symbol representing the name of the template, followed by a list of _(slot-name value)_ pairs:
+_Macro_. Inserts a fact identified by _fact-specifier_ into the knowledge base. There are two forms of ASSERT: the first operates on template-based facts, the other on CLOS instances. For templates, ASSERT takes a symbol representing the name of the template, followed by a list of _(slot-name value)_ pairs:
 
 `(assert (frodo (name frodo) (age 100))`
 
@@ -54,3 +54,15 @@ or:
 ```
 
 This last example makes use of the #? reader macro, which Lisa offers as a user-customizable feature. It's simply a short-hand notation for `(identity frodo-object)`.
+
+`(retract fact-or-instance)`
+
+_Function_: Removes a fact or instance from the knowledge base. In the case of a template-based fact, _fact-or-instance_ may be either a symbol representing the name of the fact, or an integer mapping to the fact identifier; for CLOS objects _fact-or-instance_ must be an instance of STANDARD-OBJECT.
+
+`(assert-instance instance)`
+
+_Function_: Inserts a CLOS instance into the knowledge base.
+
+`(retract-instance instance)`
+
+_Function_: Removes a CLOS instance from the knowledge base.

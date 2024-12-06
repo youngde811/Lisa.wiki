@@ -315,3 +315,23 @@ Activations in the _Initial Context_ are always available for firing. Otherwise,
 A rule can be tagged with the _auto-focus_ attribute by supplying the AUTO-FOCUS keyword to DEFRULE. If an auto-focus rule activates, that rule's context is automatically pushed onto the focus stack and given control when the rule completes its firing.
 
 Note carefully that while the rules in a knowledge base may be partitioned, there remains a single working memory per inference engine. At any given time, all facts in an _inference-engine_ instance are visible to all rules in that knowledge base, regardless of context.
+
+## Conflict Resolution ##
+
+Conflict Resolution (CR) is the mechanism Lisa employs to determine the order in which multiple activations will fire. Currently, Lisa offers two built-in strategies; _breadth-first_ and _depth-first_. It is possible to implement new CR algorithms by creating a class derived from LISA:STRATEGY and implementing a few generic functions; instances of this new strategy can then be given to MAKE-INFERENCE-ENGINE.
+
+## The Lisa Debugger ##
+
+The Lisa debugger is a simple monitoring and inspection utility that may be used to "debug" production rules. Although one cannot step through a rule pattern by pattern, breakpoints may be set to trigger just before a rule fires. When a breakpoint is reached, one can then interactively examine the token stack, display all pattern bindings and their values, single-step into the next activation, etc.
+
+By default, Lisa builds without the debugger loaded to avoid a slight performance drag on rule firings. To use the debugger, in the CL-USER package evaluate the form `(require 'lisa-debugger (lisa-debugger))`. If you're running Allegro Common Lisp, Lisa understands how to hook into the module search list; thus you may instead evaluate `(require 'lisa-debugger)`.
+
+The functionality available via the Lisa debugger may increase as user needs dictate; here is the command set as of this writing:
+
+## Getting Started ##
+
+Lisa requires ASDF for system management; for your convenience, a copy is included in the distribution.
+
+To build a knowledge base, write your production rules using the various source examples (and this document) as your guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples in _lisa:misc;_.
+
+A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.

@@ -229,3 +229,57 @@ _Function_: Runs the engine in _step_ increments, single-stepping by default. He
 `(halt)`
 
 _Function_: Halts the inference engine, even if the agendas still have activations. Typically used only on rule RHSs.
+
+### Environment-Related Operators ###
+
+These operators are used to manipulate and inspect the Lisa environment.
+
+`(with-inference-engine (engine) forms*)`
+
+_Macro_: Evaluates _forms_ within the context of the inference engine _engine_. Under most circumstances, use this macro in a multi-processing environment to safely load a knowledge base into _engine_.
+
+`(make-inference-engine)`
+
+_Function_: Creates an instance of Lisa's default inference engine.
+
+`(rule)`
+
+_Function_: Within the context of an executing rule, returns the CLOS object representing that rule.
+
+`(consider-taxonomy)`
+
+_Function_: Returns the current setting for taxonomic reasoning. Use `(setf (consider-taxonomy) value)` to change the setting. The default (NIL) means Lisa ignores class taxonomy during pattern matching.
+
+`(allow-duplicate-facts)`
+
+_Function_: Returns the current setting for duplicate fact checking. Use `(setf (allow-duplicate-facts) value)` to change the setting. By default, Lisa allows duplicate facts to be asserted. If checking is enabled and an application attempts to assert a duplicate fact, Lisa signals a DUPLICATE-FACT error.
+
+`(use-fancy-assert)`
+
+_Function_: Returns the current setting for fancy assertions. If enabled (the default), the _#?_ reader macro is installed in the global readtable.
+
+### Debugging-Related Operators ###
+
+These operators are typically used interactively to inspect the state of an inference engine. Some of these operators are only loosely defined and need further work.
+
+`(facts)`
+
+_Function_: Prints on _trace output_ the contents of the active inference engine's fact base.
+
+`(rules &optional context-name)`
+
+_Function_: Prints on _trace output_ the contents of the active inference engine's rule base. By default, all rules and all contexts will be printed. If _context-name_ is provided, then only those rules in that context are printed.
+
+`(agenda &optional context-name)`
+
+_Function_: Prints on _trace output_ the contents of the active inference engine's agenda. By default, the agendas for all contexts will be printed, unless _context-name_ is supplied.
+
+`(watch event)`
+
+_Function_: Asks Lisa to report the occurrence of _event_ to _trace output_. Currently, Lisa allows the monitoring of these events:
+
+- _:facts_: Triggers an event each time a fact is asserted or retracted.
+- _:activations_: Triggers an event each time a rule is added to or removed from the agenda.
+- _:rules_: Triggers an event each time a rule is fired.
+- _:all_: Watch all allowable events.
+

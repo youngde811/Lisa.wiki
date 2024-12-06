@@ -328,10 +328,54 @@ By default, Lisa builds without the debugger loaded to avoid a slight performanc
 
 The functionality available via the Lisa debugger may increase as user needs dictate; here is the command set as of this writing:
 
+`(set-break rule-name)`
+
+_Function_: Sets a breakpoint in the rule identified by the symbol _rule-name_.
+
+`(clear-break rule-name)`
+
+_Function_: Clears the breakpoint previously set on the rule identified by the symbol _rule-name_.
+
+`(clear-breaks)`
+
+_Function_: Removes all breakpoints.
+
+`*break-on-subrules*`
+
+_Special Variable_: Setting this variable to a non-NIL value will cause the debugger to manage breakpoints for a primary rule and all of its subrules. **TODO**.
+
+`(next)`
+
+_Function_: Fires the currently suspended rule, then single-steps into the next activation, if there is one. If there isn't one, the debugger exits.
+
+`(resume)`
+
+_Function_: Resumes normal execution, until the next breakpoint is reached.
+
+`(tokens &key (verbose nil))`
+
+_Function_: Displays the token stack, which contains the facts that activated this particular rule. If _verbose_ is non-nil, then the fact instances themselves are printed; otherwise, a shorthand notation is used.
+
+`(bindings)`
+
+_Function_: Displays the bindings (pattern variables) found on the rule's LHS, along with their values.
+
+`(fact fact-id)`
+
+_Function_: Returns the fact instance associated with _fact-id_, a small integer assigned to each fact by the inference engine.
+
+`(breakpoints)`
+
+_Function_: Displays all breakpoints.
+
+`(rule)`
+
+_Function_: Returns the rule instance representing the suspended activation.
+
 ## Getting Started ##
 
 Lisa requires ASDF for system management; for your convenience, a copy is included in the distribution.
 
-To build a knowledge base, write your production rules using the various source examples (and this document) as your guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples in _lisa:misc;_.
+To build a knowledge base, write your production rules using the various source examples (and this document) as your guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples in _lisa:examples;_.
 
 A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.

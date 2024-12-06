@@ -189,3 +189,43 @@ The rule _cleanup_ will fire for every instance of _rocky_ and _boris_ in the kn
 **Actions**
 
 Following the conditional elements are the rule's actions, if any. Collectively known as the Right Hand Side (RHS), actions consist of arbitrary Lisp forms. All variables declared on the LHS are available, along with the special operator _engine_, which evaluates to the rule's inference engine object. Currently, each rule's RHS is given to the Lisp compiler during rule compilation, and executes within a special lexical environment established by Lisa for each firing.
+
+`(undefrule rule-name)`
+
+_Macro_: Undefines, or removes, a rule from the Rete network. _Rule-name_ is a symbol representing the name of the rule. If _rule-name_ is not qualified with a context name (e.g. _context.rulename_), then the Initial Context is assumed.
+
+### CLOS-Related Operators ###
+
+There are a few special features that Lisa provides for keeping CLOS instances synchronized with their corresponding facts in working memory. If an instance is altered outside of Lisa's control, then Lisa must somehow be informed of the change to maintain working memory consistency. The basic mechanism is manual notification, in which an application explicitly invokes a special function to initiate synchronization. Users of the two commercial Lisps supported by Lisa also have the option of employing _Auto Notification_, a very handy feature that removes the burden of synchronization from the application.
+
+`(mark-instance-as-changed instance &key slot-name)`
+
+_Function_: Notifies Lisa that a change has been made to instance outside of the knowledge-base (i.e. not via the _modify_ operator), and synchronizes the instance with its associated fact. _Slot-name_ is either the symbolic name of a slot belonging to _instance_ that has changed value, or NIL (the default), in which case all slots are synchronized. An application **must** call this method whenever a slot change occurs outside of Lisa's control.
+
+### Engine-Related Operators ###
+
+These operators provide an interface to instances of the inference engine itself.
+
+`(inference-engine)`
+
+_Function_: Evaluates to the currently active instance of the inference engine.
+
+`(reset)`
+
+_Function_: Re-initializes the knowledge base, removing facts, clearing all context agendas, and asserting the _initial-fact_.
+
+`(clear)`
+
+_Function_: Re-initializes the Lisa environment, mostly by creating a new instance of the default inference engine.
+
+`(run &optional focus-list)`
+
+_Function_: Runs the inference engine, optionally pushing the context names in _focus-list_ onto the focus stack before doing so. Execution will continue until either all agendas are exhausted or a rule calls HALT.
+
+`(walk &optional step)`
+
+_Function_: Runs the engine in _step_ increments, single-stepping by default. Here, "single-stepping" means "one rule at a time".
+
+`(halt)`
+
+_Function_: Halts the inference engine, even if the agendas still have activations. Typically used only on rule RHSs.

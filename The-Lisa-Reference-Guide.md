@@ -283,3 +283,35 @@ _Function_: Asks Lisa to report the occurrence of _event_ to _trace output_. Cur
 - _:rules_: Triggers an event each time a rule is fired.
 - _:all_: Watch all allowable events.
 
+`(unwatch event)`
+
+_Function_: Disables the monitoring of _event_. See the documentation for WATCH to see the allowable event types.
+
+`(watching)`
+
+_Function_: Displays the list of events currently being monitored.
+
+## The Environment ##
+
+For application developers, Lisa makes available two different types of environments. Package LISA-USER contains all of Lisa's exported symbols, plus those of COMMON-LISP. User-level work can safely be done in this package. Alternatively, package LISA-LISP can be used with DEFPACKAGE forms to import a Lisa environment into user-defined packages:
+
+```
+(defpackage "FRODO"
+  (:use "LISA-LISP"))
+```
+
+As with LISA-USER, LISA-LISP exports all external symbols in the LISA and COMMON-LISP packages. See the various examples provided in _lisa:misc;_.
+
+There are a few aspects of Lisa that may be customized prior to building. The file _lisa:src;config;config.lisp_ contains a set of default behaviors; feel free to edit this file to your liking.
+
+## Contexts ##
+
+Lisa contexts are a way of partitioning a knowledge base into distinct groups of rules. The mechanism is similar to modules in CLIPS, in that individual rule groups can be invoked "procedurally" without resorting to the use of control facts to manipulate firing order. Contexts can also serve as an organizational construct when working with larger knowledge bases. Each context has its own agenda and conflict resolution strategy.
+
+Each inference engine instance created in Lisa contains a default context, named _The Initial Context_ (or INITIAL-CONTEXT). Unless arrangements are made otherwise, all rules will reside in this context.  The DEFCONTEXT macro creates a new context; rules may then be loaded into the new context by supplying the :CONTEXT keyword to DEFRULE. Contexts serve as a form of namespace for rules; thus, it is legal for identically named rules to reside in different contexts. Rules are distinctly identified by qualifying the rule name with the context name; for example, rule _wizards.gandalf_ is a rule named _gandalf_ that resides within the _wizards_ context.
+
+Activations in the _Initial Context_ are always available for firing. Otherwise, activations in other contexts will only fire if those contexts are explicitly given control, via the FOCUS operator. Each inference engine maintains its own focus stack; before a new context is given control, the active context is pushed onto the focus stack. The REFOCUS operator may be used on a rule's RHS (or, perhaps, interactively) to leave the active context and return control to the previous context on the stack. Control automatically returns to the previous context if the active context runs out of activations. When all contexts have exhausted their activations, the inference engine halts.
+
+A rule can be tagged with the _auto-focus_ attribute by supplying the AUTO-FOCUS keyword to DEFRULE. If an auto-focus rule activates, that rule's context is automatically pushed onto the focus stack and given control when the rule completes its firing.
+
+Note carefully that while the rules in a knowledge base may be partitioned, there remains a single working memory per inference engine. At any given time, all facts in an _inference-engine_ instance are visible to all rules in that knowledge base, regardless of context.

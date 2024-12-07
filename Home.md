@@ -5,7 +5,7 @@ algorithm, a very efficient mechanism for solving the difficult many-to-many mat
 modern Common Lisp and the Common Lisp Object System (CLOS), with a smattering of the Meta Object Protocol (MOP)
 sprinkled about.
 
-Intrinsic to Lisa is the ability to reason over CLOS objects without imposing special class hierarchy requirements; thus
+Unique to Lisa is the ability to reason over CLOS objects without imposing special class hierarchy requirements; thus
 it should be possible to easily augment existing CLOS applications with reasoning capabilities. As Lisa is an extension
 to Common Lisp, the full power of the Lisp environment is always available. Lisa-enabled applications should run on any
 ANSI-compliant Common Lisp platform.
@@ -14,13 +14,10 @@ ANSI-compliant Common Lisp platform.
 
 The Lisa project is driven by a number of important goals:
 
-- _Unrestricted availability_: The principal motivation for beginning Lisa was the apparent dearth of lightweight,
-  current, freely-available toolkits for constructing Lisp-based intelligent systems. There are a number of very fine
-  commercial and restricted-use products out there (see the links below), but these systems do not necessarily address
-  the needs of developers attempting to introduce Lisp into their organizations. This is exactly the position I found
-  myself in prior to Lisa. I was leading an applied research project that needed an expert system shell, and if I'd had
-  a modern implementation freely available for Lisp I might have been able to successfully entrench Lisp within the
-  organization. So, I wrote Lisa.
+- _Unrestricted availability_: Lisa is intended to be freely available to anyone interested in applying classic
+   expert-systems technologies to real-world problems today. Production-rule systems still have their place within the
+   AI community, regardless of the infatuation of LLM AIs. Indeed, Lisa is known to be currently used for logistics and
+   medical applications, along with numerous research projects within universities around the world.
   
 - _Portability_: Vendor neutrality is a significant project goal, not because I disapprove of commercial software but to
   ensure Lisa is available on as many platforms as I can manage. As previously mentioned, Lisa is implemented in ANSI
@@ -43,13 +40,18 @@ The Lisa project is driven by a number of important goals:
 
 ## Project Status ##
 
-Version 3.2 is the latest official release. The major addition after version 3.1 is support for Certainty Factors (CF), as described by Peter Norvig<sup>[2](#PAIP)</sup>. There's also a simplified install facility based on ASDF, and some major performance improvements.
+Version 3.2 was the latest official release on SourceForge, with its major improvement being the addition of support for
+Certainty Factors (CF), as described by Peter Norvig<sup>[2](#PAIP)</sup>.
 
-Lisa should be considered stable and production quality. It is known to have been used in at least one commercial system, as well as numerous university and corporate research projects.
+As of December 2024, Lisa is undergoing a re-home effort to GitHub. Once accomplished, there are numerous upgrades
+planned, including support for logging, metrics collection and new conditional elements.
+
+Lisa should be considered stable and production quality. It is known to have been used in at least one commercial
+system, as well as numerous university and corporate research projects.
 
 ## Documentation ##
 
-Full documentation exists; it will be added to this Wiki as soon as possible.
+Full documentation on the Lisa programming environment may be found [here](https://github.com/youngde811/Lisa/wiki/The-Lisa-Reference-Guide).
 
 ## Authors ##
 

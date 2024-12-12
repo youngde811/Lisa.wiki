@@ -21,7 +21,7 @@ download Quicklisp, install it properly, and configure the Emacs Slime helper th
 Quicklisp. Once completed successfully, you simply need to evaluate _M-x slime_; you should have an SBCL instance
 running that is ready for Lisa.
 
-Now, from within SBCL (in the CL-USER) package), evaluate _(load "install")_. Lisa's DEFSYSTEM should load and compile
+Now, from within SBCL (in the CL-USER package), evaluate _(load "install")_. Lisa's DEFSYSTEM should load and compile
 all of Lisa's components. Now you're ready to go.
 
 To build a knowledge base, write your production rules using the various source examples (and this document) as your

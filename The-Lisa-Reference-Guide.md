@@ -30,12 +30,6 @@ in _lisa:examples;_.
 
 A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with
 which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
-Lisa requires ASDF for system management. The latest releases of SBCL may be customized to include newer versions of
-ASDF within a core file. For information on ASDF, see its [home page](https://asdf.common-lisp.dev/).
-
-To build a knowledge base, write your production rules using the various source examples (and this document) as your
-guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples
-in _lisa:examples;_.
 
 A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
 

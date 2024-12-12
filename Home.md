@@ -51,6 +51,7 @@ system, as well as numerous university and corporate research projects.
 ## Documentation ##
 
 Full documentation on the Lisa programming environment may be found [here](https://github.com/youngde811/Lisa/wiki/The-Lisa-Reference-Guide).
+See the _Getting Started_ section first, for details on easily configuring your SBCL/Emacs environment for Lisa use and development.
 
 ## Example ##
 

@@ -28,9 +28,6 @@ To build a knowledge base, write your production rules using the various source 
 guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples
 in _lisa:examples;_.
 
-A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with
-which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
-
 A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
 
 ## The Lisa Programming Language ##

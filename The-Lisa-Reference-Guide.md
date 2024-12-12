@@ -2,7 +2,44 @@
 
 This guide describes in detail the programming interface to Lisa. It is *not* a tutorial on production-rule systems; readers are assumed to have a working knowledge of rule-based systems and their development. This document also does not cover a detailed description of Lisa's implementation of the Rete algorithm; it is simply a reference to programming with Lisa.
 
-## The Programming Language ##
+## Getting Started ##
+
+Lisa requires at least ASDF 3.3.1 for system management, along with Quicklisp. The latest releases of SBCL may be
+customized to include newer versions of ASDF within a core file. See the _References_ section below for useful links.
+
+### SBCL ###
+
+Lisa is now currently being developed on SBCL version 2.4.11, and requires both ASDF 3.3.1 and Quicklisp. The former is
+available from your SBCL installation; the latter may be retrieved and installed via a convenience script in the Lisa
+distribution: _bin/sbcl-config.sh_. **NB**: if you use _sbcl-config.sh_ to configure your SBCL environment, then ASDF
+will be loaded for you. Alternatively, you may build a custom SBCL core file using Lisa's _sbcl/sbcl-core.lisp_.
+
+**Configuring SBCL the Easy Way**
+
+For Emacs users: if you're on a UNIX-en system (including MacOS), simply run _bin/sbcl-config.sh_. This script will
+download Quicklisp, install it properly, and configure the Emacs Slime helper that understands both SBCL and
+Quicklisp. Once completed successfully, you simply need to evaluate _M-x slime_; you should have an SBCL instance
+running that is ready for Lisa.
+
+Now, from within SBCL (in the CL-USER) package), evaluate _(load "install")_. Lisa's DEFSYSTEM should load and compile
+all of Lisa's components. Now you're ready to go.
+
+To build a knowledge base, write your production rules using the various source examples (and this document) as your
+guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples
+in _lisa:examples;_.
+
+A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with
+which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
+Lisa requires ASDF for system management. The latest releases of SBCL may be customized to include newer versions of
+ASDF within a core file. For information on ASDF, see its [home page](https://asdf.common-lisp.dev/).
+
+To build a knowledge base, write your production rules using the various source examples (and this document) as your
+guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples
+in _lisa:examples;_.
+
+A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
+
+## The Lisa Programming Language ##
 
 This section describes the publicly-available operators in the Lisa language, separated into various categories:
 
@@ -387,43 +424,6 @@ _Function_: Displays all breakpoints.
 `(rule)`
 
 _Function_: Returns the rule instance representing the suspended activation.
-
-## Getting Started ##
-
-Lisa requires at least ASDF 3.3.1 for system management, along with Quicklisp. The latest releases of SBCL may be
-customized to include newer versions of ASDF within a core file. See the _References_ section below for useful links.
-
-### SBCL ###
-
-Lisa is now currently being developed on SBCL version 2.4.11, and requires both ASDF 3.3.1 and Quicklisp. The former is
-available from your SBCL installation; the latter may be retrieved and installed via a convenience script in the Lisa
-distribution: _bin/sbcl-config.sh_. **NB**: if you use _sbcl-config.sh_ to configure your SBCL environment, then ASDF
-will be loaded for you. Alternatively, you may build a custom SBCL core file using Lisa's _sbcl/sbcl-core.lisp_.
-
-**Configuring SBCL the Easy Way**
-
-For Emacs users: if you're on a UNIX-en system (including MacOS), simply run _bin/sbcl-config.sh_. This script will
-download Quicklisp, install it properly, and configure the Emacs Slime helper that understands both SBCL and
-Quicklisp. Once completed successfully, you simply need to evaluate _M-x slime_; you should have an SBCL instance
-running that is ready for Lisa.
-
-Now, from within SBCL (in the CL-USER) package), evaluate _(load "install")_. Lisa's DEFSYSTEM should load and compile
-all of Lisa's components. Now you're ready to go.
-
-To build a knowledge base, write your production rules using the various source examples (and this document) as your
-guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples
-in _lisa:examples;_.
-
-A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with
-which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
-Lisa requires ASDF for system management. The latest releases of SBCL may be customized to include newer versions of
-ASDF within a core file. For information on ASDF, see its [home page](https://asdf.common-lisp.dev/).
-
-To build a knowledge base, write your production rules using the various source examples (and this document) as your
-guide and load the file(s) into Lisp. You can then change to the LISA-USER package and experiment. Look for the examples
-in _lisa:examples;_.
-
-A note to CLISP users. Lisa requires that CLISP be run with full ANSI support enabled. Also, the baseline version with which Lisa has been tested is 2.25.1. Earlier releases might work as well, but no guarantees.
 
 ## References ##
 

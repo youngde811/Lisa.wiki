@@ -167,7 +167,7 @@ measuring PROFILE overhead..done
      0.000 |      0.000 |             0 |      3,100 |   0.000000 | LISA::CLEAR-ACTIVATION-BINDINGS
 ...
 ```
-Note that LISA::TOKEN-PUSH-FACT is typically on the stack top, which makes sense given its importance. However, prior to performance tuning TOKEN-PUSH-FACT was consuming at least 2.5 seconds of CPU time. After examining the function, the culprit was determined to be VECTOR-PUSH-EXTEND, as the TOKEN class's fact vector was not provided a size hint. Once that was done, and a slight change to TOKEN-PUSH-FACT written, a substantial improvement was realized.
+Note that LISA::TOKEN-PUSH-FACT is typically on the stack top, which makes sense given its importance. However, prior to performance tuning TOKEN-PUSH-FACT was consuming at least 2.5 seconds of CPU time on the MaB problem. After examining the function, the culprit was determined to be VECTOR-PUSH-EXTEND, as the TOKEN class's fact vector was not provided a size hint. Once that was addressed, and a slight change to TOKEN-PUSH-FACT written, a substantial improvement was realized.
 
 Additional performance analyses should be attempted with more sophisticated knowledge bases, as time progresses.
 

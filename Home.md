@@ -63,7 +63,7 @@ T
 CL-USER> (in-package :lisa-user)
 #<PACKAGE "LISA-USER">
 LISA-USER> (run-mab)
-Starting run.
+<INFO> [15:00:26] lisa-mab mab.lisp (run-mab repeat-mab) - Starting run...
 Monkey jumps off the GREEN-COUCH onto the floor.
 Monkey walks to T2-2.
 Monkey climbs onto the RED-COUCH.
@@ -118,6 +118,58 @@ Evaluation took:
   
 NIL
 ```
+
+## Profiling ##
+
+Lisa has been profiled using the Emacs Slime profiler front-end for SBCL's deterministic profiler. The results were impressive; the profiler found a significant hotspot within token management, leading to a change that greatly reduced time, memory usage and consing:
+
+```lisp
+CL-USER> (load "examples/mab")
+M-x slime-profile-package
+Package: lisa
+CL-USER> (lisa-mab:run-mab 100)
+<INFO> [10:33:48] lisa-mab mab.lisp (run-mab repeat-mab) - Starting run...
+Monkey jumps off the GREEN-COUCH onto the floor.
+Monkey walks to T2-2.
+Monkey climbs onto the RED-COUCH.
+...
+CL-USER>
+M-x slime-profile-report
+measuring PROFILE overhead..done
+  seconds  |     gc     |     consed    |    calls   |  sec/call  |  name  
+----------------------------------------------------------------
+     0.195 |      0.020 |   758,884,512 |  1,510,500 |   0.000000 | LISA::TOKEN-PUSH-FACT
+     0.075 |      0.004 |   390,672,512 |    522,300 |   0.000000 | LISA::TOKEN-POP-FACT
+     0.052 |      0.006 |   235,900,688 |  1,803,500 |   0.000000 | LISA::TOKEN-TOP-FACT
+     0.052 |      0.013 |   207,197,584 |  1,708,500 |   0.000000 | LISA::GET-SLOT-VALUE
+     0.014 |      0.000 |    64,217,568 |    480,500 |   0.000000 | LISA::HASH-KEY
+     0.011 |      0.006 |    20,641,904 |    601,900 |   0.000000 | LISA::TOKEN-FIND-FACT
+     0.009 |      0.004 |    18,150,912 |     78,400 |   0.000000 | LISA::ACTIVATION-PRIORITY
+     0.005 |      0.000 |    15,595,424 |     86,000 |   0.000000 | LISA::CLASS-MATCHES-P
+     0.004 |      0.002 |    12,975,408 |    111,600 |   0.000000 | LISA::FIND-INSTANCE-OF-FACT
+     0.004 |      0.000 |     3,736,176 |     24,403 |   0.000000 | LISA:INFERENCE-ENGINE
+     0.002 |      0.000 |     2,479,616 |        400 |   0.000006 | LISA::MAKE-RESET-TOKEN
+     0.002 |      0.000 |     1,114,096 |      7,400 |   0.000000 | LISA::CLEAR-MEMORIES
+     0.002 |      0.000 |     2,686,768 |     25,600 |   0.000000 | (SETF LISA:SLOT-VALUE-OF-INSTANCE)
+     0.001 |      0.000 |     2,235,856 |     13,500 |   0.000000 | LISA::MAKE-ACTIVATION
+     0.001 |      0.006 |    23,787,456 |    468,300 |   0.000000 | LISA::NODE1-TEST
+     0.001 |      0.000 |     1,376,432 |     10,100 |   0.000000 | LISA::TOKEN-MAKE-FACT-LIST
+     0.001 |      0.000 |     3,931,568 |     14,300 |   0.000000 | LISA::TOKEN-INCREMENT-NOT-COUNTER
+     0.001 |      0.000 |     3,800,384 |     18,900 |   0.000000 | LISA::ELIGIBLE-P
+     0.001 |      0.000 |     1,834,784 |     11,600 |   0.000000 | LISA::NEXT-FACT-ID
+     0.001 |      0.000 |     5,635,408 |     25,600 |   0.000000 | LISA::INITIALIZE-SLOT-VALUE
+     0.001 |      0.000 |       851,760 |     24,403 |   0.000000 | LISA:CURRENT-ENGINE
+     0.001 |      0.000 |     8,584,304 |     62,700 |   0.000000 | LISA::LOGICAL-BLOCK-P
+     0.001 |      0.002 |     1,834,576 |     78,400 |   0.000000 | LISA:RULE-SALIENCE
+     0.001 |      0.002 |     3,997,200 |    100,000 |   0.000000 | LISA::ACTIVATION-RULE
+     0.001 |      0.000 |             0 |     10,001 |   0.000000 | LISA::FIND-META-OBJECT
+     0.000 |      0.000 |     1,179,360 |     15,900 |   0.000000 | LISA:IN-RULE-FIRING-P
+     0.000 |      0.000 |             0 |      3,100 |   0.000000 | LISA::CLEAR-ACTIVATION-BINDINGS
+...
+```
+Note that LISA::TOKEN-PUSH-FACT is typically on the stack top, which makes sense given its importance. However, prior to performance tuning TOKEN-PUSH-FACT was consuming at least 2.5 seconds of CPU time. After examining the function, the culprit was determined to be VECTOR-PUSH-EXTEND, as the TOKEN class's fact vector was not provided a size hint. Once that was done, and a slight change to TOKEN-PUSH-FACT written, a substantial improvement was realized.
+
+Additional performance analyses should be attempted with more sophisticated knowledge bases, as time progresses.
 
 ## Author ##
 

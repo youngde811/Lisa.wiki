@@ -2,7 +2,7 @@
 
 For Common Lisps with complete, or mostly complete, MOP implementations, Lisa offers a feature called “auto notification”. This mechanism may be used to monitor changes to CLOS instances in working memory that occur outside of Lisa's control (i.e. somewhere else in the application, and not via the MODIFY macro). Normally, Lisa must be explicitly told about these changes via the function LISA:MARK-INSTANCE-AS-CHANGED; when an application alters the contents of an instance’s slots, it informs Lisa about the changes so the inference engine can maintain the consistency of working memory. Auto Notification eliminates this requirement; Lisa hooks into the MOP slot access protocol and notices slot changes without application intervention.
 
-Like just about anything worthwhile, however, the benefits of this feature come at a small price. Any user-defined class participating in Auto Notification must, at a minimum, have as its metaclass LISA:STANDARD-KB-CLASS. For example:
+Like just about anything worthwhile, however, the benefits of this feature come at a price. Any user-defined class participating in Auto Notification must, at a minimum, have as its metaclass LISA:STANDARD-KB-CLASS. For example:
 
 ```
 (defclass frodo ()
@@ -12,9 +12,9 @@ Like just about anything worthwhile, however, the benefits of this feature come 
 
 There may also be implementation-specific needs that further constrain users of Auto Notification. In general, however, the use of the aforementioned metaclass is all that’s required.
 
-Auto Notification has been tested with Allegro Common Lisp 6.2 and Lispworks 4.2. CLISP does not have a MOP implementation of sufficient depth, and I have not yet attempted a version for SBCL (that's next on my TODO list).
+Auto Notification has been tested with Allegro Common Lisp 6.2, Lispworks 4.2, and SBCL 2.44.11(just added). CLISP does not have a MOP implementation of sufficient depth, and I have not closely examined other Lisps.
 
-Regarding the two commercial Common Lisps supported by Lisa, their implementations of Auto Notification are described below, listing any additional requirements beyond the use of LISA:STANDARD-KB-CLASS.
+Regarding the two commercial Common Lisps supported by Lisa, their implementations of Auto Notification are described below, listing any additional requirements beyond the use of LISA:STANDARD-KB-CLASS. SBCL’s requirements are straightforward, very similar to those of CMUCL.
 
 ### Allegro Common Lisp 6.2 ###
 

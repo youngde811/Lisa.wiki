@@ -27,3 +27,7 @@ Auto Notification for Lispworks is a bit more complicated than the ACL version, 
 ### SBCL ###
 
 TODO.
+
+### Loading ###
+
+If you're using a Lisp implementation that supports Auto Notification, nothing special needs doing. Simply loading Lisa's ASDF will suffice.

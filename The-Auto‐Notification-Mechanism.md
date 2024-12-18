@@ -23,3 +23,7 @@ Lisa implements Auto Notification for Allegro by adding an _around_ method on MA
 ### Lispworks 4.2 ###
 
 Auto Notification for Lispworks is a bit more complicated than the ACL version, because the Lispworks compiler appears to optimize methods containing calls to SLOT-VALUE, such that the standard MOP slot access protocol is bypassed. Therefore, the implementation used for ACL won’t work here. Instead, Lisa must iterate through the writer methods of all classes whose metaclass is LISA:STANDARD-KB-CLASS and attach special _after_ methods on their generic functions. These special methods respond to slot changes and notify Lisa accordingly. To create these methods, Lisa installs an _after_ method on INITIALIZE-INSTANCE, specialized on LISA:STANDARD-KB-CLASS, that does most of the work. As a result, applications wishing to use Auto Notification with Lispworks must ensure that all class slots that might be referenced by rules have corresponding writer methods. Altering a slot’s contents by direct calls to `(setf slot-value)` will bypass Auto Notification and corrupt the inference engine’s working memory. This constraint is in addition to the metaclass requirement described previously.
+
+### SBCL ###
+
+TODO.

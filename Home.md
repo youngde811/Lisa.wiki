@@ -16,7 +16,7 @@ The Lisa project is driven by a number of important goals:
 
 - _Unrestricted availability_: Lisa is intended to be freely available to anyone interested in applying classic
    expert-systems technologies to real-world problems today. Production-rule systems still have their place within the
-   AI community, regardless of the infatuation of LLM AIs. Indeed, Lisa is known to be currently used for logistics and
+   AI community, regardless of the infatuation with LLM AIs. Indeed, Lisa is known to be currently used for logistics and
    planning applications, along with numerous research projects within universities around the world.
   
 - _Portability_: Vendor neutrality is a significant project goal, not because I disapprove of commercial software but to

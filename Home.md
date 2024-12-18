@@ -121,7 +121,48 @@ NIL
 
 ## Profiling ##
 
-Lisa has been profiled using the Emacs Slime profiler front-end for SBCL's deterministic profiler. The results were impressive; the profiler found a significant hotspot within token management, leading to a change that greatly reduced time, memory usage and consing:
+Lisa has been profiled using the Emacs Slime profiler front-end for SBCL's deterministic profiler. The results were impressive; the profiler found a significant hotspot within token management, leading to a change that greatly reduced time, memory usage and consing. Release 3.5 contains the latest performance enhancements:
+
+```lisp
+CL-USER> (load "examples/mab")
+M-x slime-profile-package
+Package: lisa
+CL-USER> (lisa-mab:run-mab 100)
+<INFO> [10:33:48] lisa-mab mab.lisp (run-mab repeat-mab) - Starting run...
+Monkey jumps off the GREEN-COUCH onto the floor.
+Monkey walks to T2-2.
+Monkey climbs onto the RED-COUCH.
+...
+CL-USER>
+M-x slime-profile-report
+measuring PROFILE overhead..done
+  seconds  |     gc     |     consed    |    calls   |  sec/call  |  name  
+----------------------------------------------------------------
+     0.086 |      0.015 |   494,573,472 |    473,600 |   0.000000 | LISA::REPLICATE-TOKEN
+     0.062 |      0.017 |   216,898,240 |  1,803,500 |   0.000000 | LISA::TOKEN-TOP-FACT
+     0.057 |      0.015 |   233,718,192 |  1,708,500 |   0.000000 | LISA::GET-SLOT-VALUE
+     0.027 |      0.004 |    84,660,288 |  1,510,500 |   0.000000 | LISA::TOKEN-PUSH-FACT
+     0.013 |      0.000 |    64,084,928 |    480,500 |   0.000000 | LISA::HASH-KEY
+     0.009 |      0.002 |    19,200,048 |    522,300 |   0.000000 | LISA::TOKEN-POP-FACT
+     0.005 |      0.000 |    40,319,552 |     46,400 |   0.000000 | LISA::MAKE-ADD-TOKEN
+     0.004 |      0.000 |    18,675,616 |     78,400 |   0.000000 | LISA::ACTIVATION-PRIORITY
+     0.003 |      0.000 |    13,171,680 |     86,000 |   0.000000 | LISA::CLASS-MATCHES-P
+     0.003 |      0.002 |     9,174,080 |     62,700 |   0.000000 | LISA::LOGICAL-BLOCK-P
+     0.002 |      0.002 |             0 |      8,100 |   0.000000 | LISA::ACTIVATION-TOKENS
+     0.002 |      0.000 |     2,031,584 |     24,400 |   0.000000 | LISA:INFERENCE-ENGINE
+     0.002 |      0.000 |    14,546,896 |    111,600 |   0.000000 | LISA::FIND-INSTANCE-OF-FACT
+     0.001 |      0.000 |     3,341,712 |     10,100 |   0.000000 | LISA::TOKEN-MAKE-FACT-LIST
+     0.001 |      0.000 |       982,960 |     25,600 |   0.000000 | (SETF LISA:SLOT-VALUE-OF-INSTANCE)
+     0.001 |      0.000 |     1,113,904 |      7,400 |   0.000000 | LISA::CLEAR-MEMORIES
+     0.001 |      0.000 |     3,014,096 |     14,300 |   0.000000 | LISA::TOKEN-INCREMENT-NOT-COUNTER
+     0.001 |      0.000 |     3,996,944 |     25,600 |   0.000000 | LISA::INITIALIZE-SLOT-VALUE
+     0.001 |      0.000 |     1,245,040 |     11,600 |   0.000000 | LISA::NEXT-FACT-ID
+     0.001 |      0.000 |       851,968 |     10,000 |   0.000000 | LISA::FIND-META-OBJECT
+     0.000 |      0.000 |     1,834,960 |     18,900 |   0.000000 | LISA::ELIGIBLE-P
+     0.000 |      0.000 |     2,174,224 |     13,500 |   0.000000 | LISA::MAKE-ACTIVATION
+```
+
+Here are the results of the initial performance run:
 
 ```lisp
 CL-USER> (load "examples/mab")
@@ -167,9 +208,9 @@ measuring PROFILE overhead..done
      0.000 |      0.000 |             0 |      3,100 |   0.000000 | LISA::CLEAR-ACTIVATION-BINDINGS
 ...
 ```
-Note that LISA::TOKEN-PUSH-FACT is typically on the stack top, which makes sense given its importance. However, prior to performance tuning TOKEN-PUSH-FACT was consuming at least 2.5 seconds of CPU time on the MaB problem. After examining the function, the culprit was determined to be VECTOR-PUSH-EXTEND, as the TOKEN class's fact vector was not provided a size hint. Once that was addressed, and a slight change to TOKEN-PUSH-FACT written, a substantial improvement was realized.
+Note that LISA::TOKEN-PUSH-FACT was typically on the stack top, which makes sense given its importance. However, prior to performance tuning TOKEN-PUSH-FACT was consuming at least 2.5 seconds of CPU time on the MaB problem. After examining the function, the culprit was determined to be VECTOR-PUSH-EXTEND, as the TOKEN class's fact vector was not provided a size hint. Once that was addressed, and a slight change to TOKEN-PUSH-FACT written, a substantial improvement was realized.
 
-Additional performance analyses should be attempted with more sophisticated knowledge bases, as time progresses.
+**NB**: After a second performance tune and run, LISA::REPLICATE-TOKEN is now at the stack top. More detailed tuning is in store for the future. Additional performance analyses should be attempted with more sophisticated knowledge bases, as time progresses.
 
 ## Author ##
 

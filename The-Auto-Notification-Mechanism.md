@@ -12,7 +12,7 @@ Like just about anything worthwhile, however, the benefits of this feature come 
 
 There may also be implementation-specific needs that further constrain users of Auto Notification. In general, however, the use of the aforementioned metaclass is all that’s required.
 
-Auto Notification has been tested with Allegro Common Lisp 6.2, Lispworks 4.2, and SBCL 2.44.11(just added). CLISP does not have a MOP implementation of sufficient depth, and I have not closely examined other Lisps.
+Auto Notification has been tested with Allegro Common Lisp 6.2, Lispworks 4.2, and SBCL 2.4.11 (just added). CLISP does not have a MOP implementation of sufficient depth, and I have not closely examined other Lisps.
 
 Regarding the two commercial Common Lisps supported by Lisa, their implementations of Auto Notification are described below, listing any additional requirements beyond the use of LISA:STANDARD-KB-CLASS. SBCL’s requirements are straightforward, very similar to those of CMUCL.
 
@@ -26,8 +26,8 @@ Auto Notification for Lispworks is a bit more complicated than the ACL version, 
 
 ### SBCL ###
 
-TODO.
+To be written. 
 
-### Loading ###
+## Loading ##
 
 If you're using a Lisp implementation that supports Auto Notification, nothing special needs doing. Simply loading Lisa's ASDF will suffice.

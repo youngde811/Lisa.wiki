@@ -6,8 +6,8 @@ Like just about anything worthwhile, however, the benefits of this feature come 
 
 ```
 (defclass frodo ()
-    ((name :accessor frodo-name))
-    (:metaclass lisa:standard-kb-class))
+  ((name :accessor frodo-name))
+  (:metaclass lisa:standard-kb-class))
 ```
 
 There may also be implementation-specific needs that further constrain users of Auto Notification. In general, however, the use of the aforementioned metaclass is all that’s required.

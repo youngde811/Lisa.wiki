@@ -55,9 +55,13 @@ _Macro_. A convenience macro that imports the symbols associated with a class in
 
 _Macro_. Registers a list of facts that will be automatically inserted into the knowledge base upon each RESET. The _deffact-name_ is the symbolic name that will be attached to this group of facts; _fact-list_ is a list of fact specifiers. The format of each fact specifier is identical to that found in an ASSERT form, minus the assert keyword. There are currently no supported keywords for this macro.
 
-`(assert (fact-specifier))`
+`(assert (key*) (fact-specifier))`
 
-_Macro_. Inserts a fact identified by _fact-specifier_ into the knowledge base. There are two forms of ASSERT: the first operates on template-based facts, the other on CLOS instances. For templates, ASSERT takes a symbol representing the name of the template, followed by a list of _(slot-name value)_ pairs:
+_Macro_. Inserts a fact identified by _fact-specifier_ into the knowledge base.
+
+_:belief float_: As with DEFRULE, a floating-point value indicating a fact's belief factor.
+
+There are two forms of ASSERT: the first operates on template-based facts, the other on CLOS instances. For templates, ASSERT takes a symbol representing the name of the template, followed by a list of _(slot-name value)_ pairs:
 
 `(assert (frodo (name frodo) (age 100))`
 
@@ -108,6 +112,7 @@ _Macro_: Creates a rule identified by _name_ and compiles it into the Rete netwo
 - _:salience integer_: Assigns a priority to the rule that will affect the firing order. The salience value is a small integer in the range (-250, 250). By default, all rules have salience 0.
 - _:context name_: Binds the rule to a context identified by the symbol _name_. The context must have been previously defined, or Lisa will signal an error.
 - _:auto-focus t_: Identifies the rule as requiring "auto focus" behavior. This means that whenever the rule is activated, its context will be made the active context after the rule firing completes.
+- _:belief float_: A floating-point value that indicates the "certainty factor" of the rule. Lisa's implementation is taken directly from Peter Norvig's [Paradigms of Artificial Intelligence Programming](https://norvig.github.io/paip-lisp/#/?id=paradigms-of-artificial-intelligence-programming).
 
 If the rule identified by _name_ already exists in the Rete network it is replaced by the new definition.
 

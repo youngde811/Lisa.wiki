@@ -166,7 +166,7 @@ _Logical pattern_: The _logical_ conditional element implements Lisa's notion of
     (bilbo) 
     (not (gandalf)))
   (frodo)
-=>
+  =>
   (assert (pippin)))
 ```
 
@@ -182,7 +182,7 @@ _Exists pattern_: The EXISTS conditional element performs an existential test on
 (defrule frodo ()
   (exists (frodo (has-ring t)))
   =>
-)
+  format t "Rule frodo fired!~%")
 ```
 
 will activate just once if there is at least one _frodo_ fact whose _has-ring_ slot has the value T.

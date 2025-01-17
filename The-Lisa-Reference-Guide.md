@@ -326,7 +326,7 @@ _Function_: Displays the list of events currently being monitored.
 
 `(show-network rete-network)`
 
-_Function_: Displays _rete-network_ in its compiled form. This function is specifically targeted at Lisa developers who thoroughly understand Lisa's Rete implementation; the output won't make much sense to you otherwise. For example, after loading _examples/cf.lisp_ you may see how Lisa compiles the DEFRULE forms into its Rete network (SBCL's implementation):
+_Function_: Displays _rete-network_ in its compiled form. This function is specifically targeted at Lisa developers who thoroughly understand its Rete implementation; the output won't make much sense to you otherwise. For example, after loading _examples/cf.lisp_ you may see how Lisa compiles the DEFRULE forms into its Rete network (on SBCL; other Lisps will likely format their output differently):
 
 ```
 LISA-USER> (load "examples/cf")

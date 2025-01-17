@@ -1,14 +1,14 @@
 # Welcome to the Lisa Wiki #
 
-Lisa is a production-quality expert-system shell, developed atop an optimized implementation of Charles Forgy's Rete
-algorithm, a very efficient mechanism for solving the difficult many-to-many matching problem<sup>[1](#ReteCreds)</sup>. Lisa is written in
-modern Common Lisp and the Common Lisp Object System (CLOS), with a smattering of the Meta Object Protocol (MOP)
-sprinkled about.
+Lisa is a production-quality, forward-chaining expert-system shell. The inference engine is an optimized, literal
+implementation of Charles Forgy's Rete algorithm, a very efficient mechanism for solving the difficult many-to-many
+matching problem[1](#ReteCreds)</sup>. Lisa is written in modern Common Lisp, the Common Lisp Object System (CLOS), and the Meta Object
+Protocol (MOP); it may be easily integrated into just about any Common Lisp application with little effort.
 
-Unique to Lisa is the ability to reason over CLOS objects without imposing special class hierarchy requirements; thus
-it should be possible to easily augment existing CLOS applications with reasoning capabilities. As Lisa is an extension
-to Common Lisp, the full power of the Lisp environment is always available. Lisa-enabled applications should run on any
-ANSI-compliant Common Lisp platform.
+A unique behavior of Lisa is the ability to reason over CLOS objects without imposing special class hierarchy
+requirements; thus it should be possible to easily augment existing CLOS applications with reasoning capabilities. As
+Lisa is an extension to Common Lisp, the full power of the Lisp environment is always available. Lisa-enabled
+applications should run on any ANSI-compliant Common Lisp platform.
 
 ## Project Goals ##
 
@@ -43,7 +43,7 @@ The Lisa project is driven by a number of important goals:
 Version 3.2 was the latest official release on SourceForge, with its major improvement being the addition of support for
 Certainty Factors (CF), as described by Peter Norvig<sup>[2](#PAIP)</sup>.
 
-As of December 2024, Lisa underwent a re-home effort to GitHub; it builds and runs successfully on SBCL 2.4.11. There are now numerous upgrades planned, including support for logging, metrics collection and new conditional elements.
+As of December 2024, Lisa underwent a re-home effort to GitHub; it builds and runs successfully on SBCL 2.4.11. There are now numerous upgrades planned, including support for logging, metrics collection and Quicklisp integration.
 
 Lisa should be considered stable and production quality. It is known to have been used in at least one commercial
 system, as well as numerous university and corporate research projects.
@@ -55,7 +55,7 @@ See the _Getting Started_ section first, for details on easily configuring your 
 
 ## Example ##
 
-Lisa, as it has for decades, successfully runs the Monkey and Bananas rulebase, a classic AI planning problem. SBCL 2.4.11 was used as the test Lisp implementation, and the CLOS version of the MaB rulebase was used:
+Lisa, as it has for decades, successfully runs the Monkey and Bananas rulebase, a classic AI planning problem. SBCL 2.4.11 was used as the test Lisp implementation; there are both template- and CLOS-based MAB rule-bases in the _examples_ directory:
 
 ```lisp
 CL-USER> (load (translate-logical-pathname "lisa:examples;mab-clos.lisp"))
@@ -121,7 +121,7 @@ NIL
 
 ## Profiling ##
 
-Lisa has been profiled using the Emacs Slime profiler front-end for SBCL's deterministic profiler. The results were impressive; the profiler found a significant hotspot within token management, leading to a change that greatly reduced time, memory usage and consing. Release 3.5 contains the latest performance enhancements:
+Lisa has been profiled using the Emacs Slime profiler front-end for SBCL's deterministic profiler. The results were impressive; the profiler found several significant hotspots within the runtime environment, leading to changes that greatly reduced time, memory usage and consing. Release 3.5 contains the latest performance enhancements:
 
 ```lisp
 CL-USER> (load "examples/mab")

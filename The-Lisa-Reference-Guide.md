@@ -115,7 +115,7 @@ If the rule identified by _name_ already exists in the Rete network it is replac
 
 Each rule consists of zero or more patterns, or Conditional Elements (CEs). Collectively these patterns are known as the rule's Left Hand Side (LHS), and are the entities that participate in the pattern-matching process. Lisa currently defines three pattern types:
 
-- _Generic pattern_: This pattern type matches against facts in the knowledge base. The head of the pattern matches equivalently-named facts; the pattern body is optionally composed of slot-names, values, variables and predicates. The best way to understand these things is to look at some examples:
+_Generic pattern_: This pattern type matches against facts in the knowledge base. The head of the pattern matches equivalently-named facts; the pattern body is optionally composed of slot-names, values, variables and predicates. The best way to understand these things is to look at some examples:
 
 `(simple-pattern)`
 
@@ -141,19 +141,19 @@ More interesting still. This pattern matches facts of class _pump_, and binds th
 
 Patterns can perform matching on lists as well as simpler data types. Here, the slot _list_ must have the value _'(1 2 three)_. More complicated list analysis can be done using user-defined predicates.
 
-- _Negated pattern_: This pattern type is the complement of most variations of the generic pattern. Negated patterns have the symbol _not_ as their head, and match if a fact satisfying the pattern is not found. For example:
+_Negated pattern_: This pattern type is the complement of most variations of the generic pattern. Negated patterns have the symbol _not_ as their head, and match if a fact satisfying the pattern is not found. For example:
 
 `(not (tank-level-warning (tank ?tank) (type low)))`
 
 Note that negated patterns are not allowed to have pattern bindings.
 
-- _Test pattern_: The test conditional element allows one to evaluate arbitrary Lisp code on the rule LHS; these Lisp forms serve as a predicate that determines whether or not the pattern will match. For example, the pattern
+_Test pattern_: The test conditional element allows one to evaluate arbitrary Lisp code on the rule LHS; these Lisp forms serve as a predicate that determines whether or not the pattern will match. For example, the pattern
 
 `(test (and (high-p ?tank) (intact-p ?tank)))`
 
 will succeed if the AND form returns non-nil; i.e. the functions HIGH-P and INTACT-P both return non-nil values.
 
-- _Logical pattern_: The _logical_ conditional element implements Lisa's notion of truth maintenance. Patterns appearing within a LOGICAL form in a rule are conditionally bound to facts asserted from that rule's RHS. If, during inferencing, one or more logical facts are retracted (or asserted in the case of negated patterns), all facts bound to those logical facts are retracted. Here's an example:
+_Logical pattern_: The _logical_ conditional element implements Lisa's notion of truth maintenance. Patterns appearing within a LOGICAL form in a rule are conditionally bound to facts asserted from that rule's RHS. If, during inferencing, one or more logical facts are retracted (or asserted in the case of negated patterns), all facts bound to those logical facts are retracted. Here's an example:
 
 ```
 (defrule frodo ()
@@ -171,7 +171,7 @@ A LOGICAL conditional element must be the first pattern in a rule. Multiple LOGI
 
 **NB**: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to any operation affecting working memory. Lisa's behavior is undefined otherwise.
 
-- _Exists pattern_: The EXISTS conditional element performs an existential test on a pattern. The pattern will match exactly once, even if there are many facts that might satisfy it. For example, this rule:
+_Exists pattern_: The EXISTS conditional element performs an existential test on a pattern. The pattern will match exactly once, even if there are many facts that might satisfy it. For example, this rule:
 
 ```
 (defrule frodo ()

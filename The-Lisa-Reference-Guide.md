@@ -324,6 +324,33 @@ _Function_: Disables the monitoring of _event_. See the documentation for WATCH 
 
 _Function_: Displays the list of events currently being monitored.
 
+`(show-network rete-network)`
+
+_Function_: Displays _rete-network_ in its compiled form. This function is specifically targeted at Lisa developers who thoroughly understand Lisa's Rete implementation; you won't understand it otherwise. For example, after loading _examples/cf.lisp_ you may see how Lisa compiles the DEFRULE forms into its Rete network:
+
+```
+LISA-USER> (load "examples/cf")
+T
+LISA-USER> (show-network (rete-network (inference-engine)))
+#<LISA::NODE1 #<FUNCTION (LAMBDA (TOKEN) :IN LISA::MAKE-CLASS-TEST) {7006349C8B}> ; 6 {70062FB913}>
+   #<LISA::NODE1 #<FUNCTION (LAMBDA (TOKEN) :IN LISA::MAKE-SIMPLE-SLOT-TEST-AUX) {7006349D7B}> ; 1 {70062FBA13}>
+      #<LISA::TERMINAL-NODE INITIAL-CONTEXT.FRODO>
+   #<LISA::NODE1 #<FUNCTION (LAMBDA (TOKEN) :IN LISA::MAKE-SIMPLE-SLOT-TEST-AUX) {700637EC3B}> ; 2 {70062FE6A3}>
+      #<LISA::TERMINAL-NODE INITIAL-CONTEXT.BILBO>
+      #<LISA::NODE2 left 0 ; right 0 ; tests 0 {70063C3F43}>
+         #<LISA::TERMINAL-NODE INITIAL-CONTEXT.COMBINE-2>
+   #<LISA::NODE1 #<FUNCTION (LAMBDA (TOKEN) :IN LISA::MAKE-SIMPLE-SLOT-TEST-AUX) {70063E39EB}> ; 1 {70063C1163}>
+      #<LISA::NODE2 left 0 ; right 0 ; tests 0 {70063C1213}>
+         #<LISA::TERMINAL-NODE INITIAL-CONTEXT.COMBINE>
+   #<LISA::NODE1 #<FUNCTION (LAMBDA (TOKEN) :IN LISA::MAKE-SIMPLE-SLOT-TEST-AUX) {70063E3AFB}> ; 1 {70063C11B3}>
+      #<LISA::NODE2 left 0 ; right 0 ; tests 0 {70063C1213}>
+         #<LISA::TERMINAL-NODE INITIAL-CONTEXT.COMBINE>
+   #<LISA::NODE1 #<FUNCTION (LAMBDA (TOKEN) :IN LISA::MAKE-SIMPLE-SLOT-TEST-AUX) {70064187AB}> ; 1 {70063C3E93}>
+      #<LISA::NODE2 left 0 ; right 0 ; tests 0 {70063C3F43}>
+         #<LISA::TERMINAL-NODE INITIAL-CONTEXT.COMBINE-2>
+NIL
+```
+
 ## The Environment ##
 
 For application developers, Lisa makes available two different types of environments. Package LISA-USER contains all of Lisa's exported symbols, plus those of COMMON-LISP. User-level work can safely be done in this package. Alternatively, package LISA-LISP can be used with DEFPACKAGE forms to import a Lisa environment into user-defined packages:

@@ -40,7 +40,7 @@ The Lisa project is driven by a number of important goals:
 
 ## Project Status ##
 
-Version 3.2 was the latest official release on SourceForge, with its major improvement being the addition of support for
+Version 3.2 was the last official release on SourceForge, with its major improvement being the addition of support for
 Certainty Factors (CF), as described by Peter Norvig<sup>[2](#PAIP)</sup>.
 
 As of December 2024, Lisa underwent a re-home effort to GitHub; it builds and runs successfully on SBCL 2.4.11. There are now numerous upgrades planned, including support for logging, metrics collection and Quicklisp integration.
@@ -55,7 +55,7 @@ See the _Getting Started_ section first, for details on easily configuring your 
 
 ## Example ##
 
-Lisa, as it has for decades, successfully runs the Monkey and Bananas rulebase, a classic AI planning problem. SBCL 2.4.11 was used as the test Lisp implementation; there are both template- and CLOS-based MAB rule-bases in the _examples_ directory:
+Lisa, as it has for decades, successfully runs the Monkey and Bananas rule base, a classic AI planning problem. SBCL 2.4.11 was used as the test Lisp implementation; there are both template- and CLOS-based MAB rule bases in the _examples_ directory:
 
 ```lisp
 CL-USER> (load (translate-logical-pathname "lisa:examples;mab-clos.lisp"))
@@ -208,9 +208,9 @@ measuring PROFILE overhead..done
      0.000 |      0.000 |             0 |      3,100 |   0.000000 | LISA::CLEAR-ACTIVATION-BINDINGS
 ...
 ```
-Note that LISA::TOKEN-PUSH-FACT was typically on the stack top, which makes sense given its importance. However, prior to performance tuning TOKEN-PUSH-FACT was consuming at least 2.5 seconds of CPU time on the MaB problem. After examining the function, the culprit was determined to be VECTOR-PUSH-EXTEND, as the TOKEN class's fact vector was not provided a size hint. Once that was addressed, and a slight change to TOKEN-PUSH-FACT written, a substantial improvement was realized.
+Note that LISA::TOKEN-PUSH-FACT was typically on the stack top, which makes sense given its importance. However, prior to performance tuning TOKEN-PUSH-FACT was consuming at least 0.10 seconds of CPU time on the MAB problem. After examining the function, the culprit was determined to be VECTOR-PUSH-EXTEND, as the TOKEN class's fact vector was not provided a size hint. Once that was addressed, and a slight change to TOKEN-PUSH-FACT written, a substantial improvement was realized.
 
-**NB**: After a second performance tune and run, LISA::REPLICATE-TOKEN is now at the stack top. More detailed tuning is in store for the future. Additional performance analyses should be attempted with more sophisticated knowledge bases, as time progresses.
+**Note**: After a second performance tune and run, LISA::REPLICATE-TOKEN is now at the stack top. More detailed tuning is in store for the future. Additional performance analyses should be attempted with more sophisticated knowledge bases, as time progresses.
 
 ## Author ##
 

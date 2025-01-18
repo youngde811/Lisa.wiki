@@ -9,7 +9,7 @@ customized to include newer versions of ASDF within a core file. See the _Refere
 
 ### SBCL ###
 
-Lisa is now currently being developed on SBCL version 2.4.11, and requires both ASDF 3.3.1 and Quicklisp. The former is
+Lisa is now currently being developed on SBCL version 2.5.0, and requires both ASDF 3.3.1 and Quicklisp. The former is
 available from your SBCL installation; the latter may be retrieved and installed via a convenience script in the Lisa
 distribution: _bin/sbcl-config.sh_. **NB**: if you use _sbcl-config.sh_ to configure your SBCL environment, then ASDF
 will be loaded for you. Alternatively, you may build a custom SBCL core file using Lisa's _sbcl/sbcl-core.lisp_.
@@ -59,7 +59,7 @@ _Macro_. Registers a list of facts that will be automatically inserted into the 
 
 _Macro_. Inserts a fact identified by _fact-specifier_ into the knowledge base.
 
-_:belief float_: As with DEFRULE, a floating-point value indicating a fact's "certainty factor".
+_:belief float_: As with DEFRULE, a floating-point value indicating a fact's "certainty factor".<sup>[1](#PAIP)</sup>
 
 There are two forms of ASSERT: the first operates on template-based facts, the other on CLOS instances. For templates, ASSERT takes a symbol representing the name of the template, followed by a list of _(slot-name value)_ pairs:
 
@@ -69,12 +69,12 @@ If the template associated with a fact has not been declared prior to its assert
 
 For instances of user-defined classes, ASSERT takes a form that must evaluate to a CLOS instance:
 
-`(assert ((make-instance 'frodo :name 'frodo :age 100)))`
+`(assert ((make-instance 'frodo :name "frodo" :age 100)))`
 
 or:
 
 ```
-(let ((?instance (make-instance 'frodo :name 'frodo)))
+(let ((?instance (make-instance 'frodo :name "frodo")))
   (assert (?instance)))
 ```
 
@@ -112,7 +112,7 @@ _Macro_: Creates a rule identified by _name_ and compiles it into the Rete netwo
 - _:salience integer_: Assigns a priority to the rule that will affect the firing order. The salience value is a small integer in the range (-250, 250). By default, all rules have salience 0.
 - _:context name_: Binds the rule to a context identified by the symbol _name_. The context must have been previously defined, or Lisa will signal an error.
 - _:auto-focus t_: Identifies the rule as requiring "auto focus" behavior. This means that whenever the rule is activated, its context will be made the active context after the rule firing completes.
-- _:belief float_: A floating-point value that indicates the "certainty factor" of the rule. Lisa's implementation is taken directly from Peter Norvig's [Paradigms of Artificial Intelligence Programming](https://norvig.github.io/paip-lisp/#/).
+- _:belief float_: A floating-point value that indicates the "certainty factor" of the rule. Lisa's implementation is taken directly from Peter Norvig's implementation.<sup>[1](#PAIP)</sup>
 
 If the rule identified by _name_ already exists in the Rete network it is replaced by the new definition.
 
@@ -174,7 +174,7 @@ When rule _frodo_ fires, it asserts a _pippin_ fact that is dependent on the exi
 
 A LOGICAL conditional element must be the first pattern in a rule. Multiple LOGICAL forms within the same rule are allowed, but they must be contiguous.
 
-**NB**: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to any operation affecting working memory. Lisa's behavior is undefined otherwise.
+**NB**: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to running the inference engine. Lisa's behavior is undefined otherwise.
 
 _Exists pattern_: The EXISTS conditional element performs an existential test on a pattern. The pattern will match exactly once, even if there are many facts that might satisfy it. For example, this rule:
 
@@ -453,3 +453,8 @@ _Function_: Returns the rule instance representing the suspended activation.
 - [SBCL](https://www.sbcl.org/)
 - [ASDF](https://asdf.common-lisp.dev/)
 - [Quicklisp](https://www.quicklisp.org/beta/)
+- [Peter Norvig](https://github.com/norvig/paip-lisp) _"Principles of Artificial Intelligence Programming: Case Studies in Common Lisp".
+
+## Footnotes ##
+
+<a name="PAIP">1</a>: "Paradigms of Artificial Intelligence Programming: Case Studies in Common Lisp" Peter Norvig, (1991).

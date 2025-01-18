@@ -174,7 +174,7 @@ When rule _frodo_ fires, it asserts a _pippin_ fact that is dependent on the exi
 
 A LOGICAL conditional element must be the first pattern in a rule. Multiple LOGICAL forms within the same rule are allowed, but they must be contiguous.
 
-**NB**: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must be always be performed prior to running the inference engine. Lisa's behavior is undefined otherwise.
+**NB**: A rule beginning with the LOGICAL conditional element implicitly matches the INITIAL-FACT; thus, in order for rules employing truth maintenance to function correctly, a RESET must always be performed prior to running the inference engine. Lisa's behavior is undefined otherwise.
 
 _Exists pattern_: The EXISTS conditional element performs an existential test on a pattern. The pattern will match exactly once, even if there are many facts that might satisfy it. For example, this rule:
 

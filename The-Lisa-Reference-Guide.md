@@ -112,7 +112,7 @@ _Macro_: Creates a rule identified by _name_ and compiles it into the Rete netwo
 - _:salience integer_: Assigns a priority to the rule that will affect the firing order. The salience value is a small integer in the range (-250, 250). By default, all rules have salience 0.
 - _:context name_: Binds the rule to a context identified by the symbol _name_. The context must have been previously defined, or Lisa will signal an error.
 - _:auto-focus t_: Identifies the rule as requiring "auto focus" behavior. This means that whenever the rule is activated, its context will be made the active context after the rule firing completes.
-- _:belief float_: A floating-point value that indicates the "certainty factor" of the rule. Lisa's implementation is taken directly from Peter Norvig's implementation.<sup>[1](#PAIP)</sup>
+- _:belief float_: A floating-point value that indicates the "certainty factor" of the rule. Lisa's approach is taken directly from Peter Norvig's implementation.<sup>[1](#PAIP)</sup>
 
 If the rule identified by _name_ already exists in the Rete network it is replaced by the new definition.
 

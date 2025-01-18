@@ -453,7 +453,7 @@ _Function_: Returns the rule instance representing the suspended activation.
 - [SBCL](https://www.sbcl.org/)
 - [ASDF](https://asdf.common-lisp.dev/)
 - [Quicklisp](https://www.quicklisp.org/beta/)
-- [Peter Norvig](https://github.com/norvig/paip-lisp) _"Principles of Artificial Intelligence Programming: Case Studies in Common Lisp".
+- [Peter Norvig](https://github.com/norvig/paip-lisp): _"Principles of Artificial Intelligence Programming: Case Studies in Common Lisp"_.
 
 ## Footnotes ##
 

@@ -16,7 +16,7 @@ The Lisa project is driven by a number of important goals:
 
 - _Unrestricted availability_: Lisa is intended to be freely available to anyone interested in applying classic
    expert-systems technologies to real-world problems today. Production-rule systems still have their place within the
-   AI community, regardless of the infatuation with LLM AIs. Indeed, Lisa is known to be currently used for logistics and
+   AI community, regardless of its infatuation with LLM AIs. Indeed, Lisa is known to be currently used for logistics and
    planning applications, along with numerous research projects within universities around the world.
   
 - _Portability_: Vendor neutrality is a significant project goal, not because I disapprove of commercial software but to
@@ -43,7 +43,7 @@ The Lisa project is driven by a number of important goals:
 Version 3.2 was the last official release on SourceForge, with its major improvement being the addition of support for
 Certainty Factors (CF), as described by Peter Norvig<sup>[2](#PAIP)</sup>.
 
-As of December 2024, Lisa underwent a re-home effort to GitHub; it builds and runs successfully on SBCL 2.4.11. There are now numerous upgrades planned, including support for logging, metrics collection and Quicklisp integration.
+In December 2024, Lisa underwent a re-home effort to GitHub; it builds and runs successfully on SBCL 2.4.11. There are now numerous upgrades planned, including support for logging, metrics collection and Quicklisp integration.
 
 Lisa should be considered stable and production quality. It is known to have been used in at least one commercial
 system, as well as numerous university and corporate research projects.

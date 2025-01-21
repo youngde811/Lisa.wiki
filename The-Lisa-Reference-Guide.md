@@ -9,7 +9,7 @@ customized to include newer versions of ASDF within a core file. See the _Refere
 
 ### SBCL ###
 
-Lisa is now currently being developed on SBCL version 2.5.0, and requires both ASDF 3.3.1 and Quicklisp. The former is
+Lisa is now being developed on SBCL version 2.5.0, and requires both ASDF 3.3.1 and Quicklisp. The former is
 available from your SBCL installation; the latter may be retrieved and installed via a convenience script in the Lisa
 distribution: _bin/sbcl-config.sh_. **NB**: if you use _sbcl-config.sh_ to configure your SBCL environment, then ASDF
 will be loaded for you. Alternatively, you may build a custom SBCL core file using Lisa's _sbcl/sbcl-core.lisp_.
